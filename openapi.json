@@ -30244,6 +30244,11 @@
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
               },
+              "users": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
               "routingForms": {
                 "type": "integer",
                 "minimum": -9007199254740991,
@@ -30280,6 +30285,7 @@
               "schedules",
               "bookings",
               "contacts",
+              "users",
               "routingForms",
               "webhooks",
               "linkAliases",
@@ -30340,7 +30346,10 @@
                     "event_type",
                     "booking",
                     "contact",
-                    "link_alias"
+                    "link_alias",
+                    "user",
+                    "routing_form",
+                    "webhook"
                   ]
                 },
                 "sourceId": {
@@ -30581,7 +30590,8 @@
               "dryRun": true,
               "notify": false,
               "fireWebhooks": false,
-              "createLinkAliases": true
+              "createLinkAliases": true,
+              "userMatch": "email"
             },
             "type": "object",
             "properties": {
@@ -30602,6 +30612,20 @@
               "createLinkAliases": {
                 "default": true,
                 "type": "boolean"
+              },
+              "businessIds": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "userMatch": {
+                "default": "email",
+                "type": "string",
+                "const": "email"
               }
             }
           }
